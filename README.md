@@ -4,7 +4,7 @@ STM32 Arduino sketch for an eight-sensor line-following robot with two APDS9960 
 
 ## Files and setup
 
-Open `lfr_AI_pinkish_red_stop/lfr_AI_pinkish_red_stop.ino` in Arduino IDE. Keep `mpu.h` in the same folder. Select the appropriate STM32 board and STM32 Arduino core; the exact board and core version are not specified in the supplied files. Connect the hardware below, upload the sketch, and use the serial monitor at 115200 baud. Hardware and compilation have not been verified.
+Open `lfr_AI_pinkish_red_stop/lfr_AI_pinkish_red_stop.ino` in Arduino IDE. Keep `mpu.h` in the same folder. Select the Black Pill STM32F401CC using the STM32 Arduino core. Connect the hardware below, upload the sketch, and use the serial monitor at 115200 baud. Hardware and compilation have not been verified.
 
 At startup press the start button, then keep the robot still while the MPU calibrates. Press calibration and move all eight sensors over the line and background for five seconds; then press start to run. Lift the robot for initial motor tests.
 
@@ -28,7 +28,17 @@ Connect right motor to A01/A02 and left motor to B01/B02. Supply motor and logic
 
 Connect the start/stop button from PB12 to ground and the calibration button from PB13 to ground. Both use internal pull-ups. Left and right indicator LEDs use PB10 and PC15 respectively; use suitable current-limiting resistors and check board pin capabilities. PC13 is assumed to be an active-low onboard LED. PB0 is driven high after MPU initialization, but its external purpose is unspecified.
 
-The sketch uses the board's default `Wire` SDA/SCL pins; explicit PB9/PB8 assignments are commented out. Check the selected board's Arduino core configuration. Connect the TCA9548A, MPU6050, and Nicla device to the main bus. Attach the right APDS9960 to TCA9548A channel 0 and the left APDS9960 to channel 1. Use compatible supply voltages and I²C pull-ups.
+The sketch explicitly configures the Black Pill I²C bus with **PB7 as SDA** and **PB6 as SCL**. Connect the main-bus devices as follows:
+
+| Device | SDA | SCL |
+|---|---|---|
+| TCA9548A main input | PB7 | PB6 |
+| MPU6050 | PB7 | PB6 |
+| Nicla | PB7 | PB6 |
+| Right APDS9960 | TCA9548A SD0 | TCA9548A SC0 |
+| Left APDS9960 | TCA9548A SD1 | TCA9548A SC1 |
+
+Use compatible supply voltages, a common ground, and 3.3 V pull-ups on the main bus.
 
 | Device | Expected I²C address |
 |---|---|

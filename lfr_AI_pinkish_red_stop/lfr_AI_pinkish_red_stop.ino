@@ -266,10 +266,10 @@ void setup() {
   resetCalibrationBounds();
   loadFromEEPROM();
 
-  // Wire.setSDA(PB9);
-  // Wire.setSCL(PB8);
-  Wire.setClock(100000);
+  Wire.setSDA(PB7);
+  Wire.setSCL(PB6);
   Wire.begin();
+  Wire.setClock(100000);
 
   pinMode(PB0, OUTPUT);
   pinMode(LED_RIGHT, OUTPUT);
